@@ -4,6 +4,12 @@ A responsive tour-package registration web application built with **HTML, CSS, J
 
 The traveller fills in a registration form, picks a tour package, and on **Confirm Registration** the details are validated in the browser with jQuery, sent to PHP with AJAX, and returned as a beautifully formatted confirmation receipt that is displayed in the browser and can be printed / saved as PDF.
 
+## Live demo (GitHub Pages)
+
+**https://4pa24cs005-lab.github.io/Tour-Package-Registration/demo.html**
+
+`demo.html` is a static preview that generates the confirmation receipt in the browser so it can be hosted on GitHub Pages. GitHub Pages does not execute PHP, so registrations are not saved there. For real server-side processing use `index.html` with PHP (below).
+
 ## Features
 
 - Four tour packages with live price calculation and a sticky booking summary
@@ -37,7 +43,8 @@ Open <http://localhost:8000/index.html>.
 ## Project structure
 
 ```
-index.html          Registration form + success panel
+index.html          Registration form + success panel (PHP backend)
+demo.html           Static browser-only demo for GitHub Pages
 process.php         Validation, sanitisation, pricing, receipt generation, JSON storage
 css/style.css       Layout, theme, responsive rules and print stylesheet
 js/script.js        jQuery validation, live summary, AJAX submission, print/reset actions

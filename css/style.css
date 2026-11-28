@@ -63,6 +63,13 @@ body {
 }
 .header-nav .nav-cta:hover { background: var(--coral-dark); color: #fff; }
 
+/* ---------- Static demo notice ---------- */
+.demo-notice {
+  background: #fff4e6; color: #8a5421; border-bottom: 1px solid #f0d6b4;
+  text-align: center; padding: 9px 18px; font-size: 12px;
+}
+.demo-notice strong { color: #6d4218; }
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;

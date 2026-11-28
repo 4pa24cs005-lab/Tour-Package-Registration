@@ -148,9 +148,95 @@
     showToast.timer = setTimeout(function () { $toast.prop('hidden', true); }, 4200);
   }
 
+  function escapeHtml(value) {
+    return $('<div>').text(value == null ? '' : String(value)).html();
+  }
+
+  function prettyDate(iso) {
+    var d = dateValue(iso);
+    if (!d) return '—';
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  /** Client-side receipt used by demo.html (GitHub Pages has no PHP). */
+  function buildDemoReceipt() {
+    var key = $('input[name="package"]:checked').val();
+    var pkg = PACKAGES[key];
+    var room = ROOMS[$('#room').val()] || ROOMS.shared;
+    var travelers = parseInt($('#travelers').val(), 10);
+    var meta = ($('input[name="package"]:checked').attr('data-meta') || '').split(' · ');
+    var base = pkg.price * travelers;
+    var roomCost = room.extra * travelers;
+    var subtotal = base + roomCost;
+    var tax = Math.round(subtotal * TAX_RATE * 100) / 100;
+    var total = Math.round(subtotal + tax);
+    var id = 'TPR-' + todayISO().replace(/-/g, '') + '-' + Math.random().toString(16).slice(2, 7).toUpperCase();
+    var now = new Date().toLocaleString('en-IN', {
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    var notes = $.trim($('#notes').val());
+    var row = function (label, value) {
+      return '<div class="receipt-row"><span>' + label + '</span><strong>' + value + '</strong></div>';
+    };
+
+    return '<article class="receipt">'
+      + '<div class="receipt-top">'
+        + '<span class="success-badge">✔ Registration confirmed</span>'
+        + '<h3>Thank you, ' + escapeHtml($('#fullname').val()) + '!</h3>'
+        + '<p>Your seat on the <strong>' + escapeHtml(pkg.name) + '</strong> is reserved. Keep this receipt for your records.</p>'
+        + '<div class="receipt-id">Booking ID &nbsp;<strong>' + id + '</strong> &nbsp;·&nbsp; ' + escapeHtml(now) + '</div>'
+      + '</div>'
+      + '<div class="receipt-body"><div class="receipt-grid">'
+        + '<section class="receipt-block"><h4>Traveller details</h4>'
+          + row('Full name', escapeHtml($('#fullname').val()))
+          + row('Email', escapeHtml($('#email').val()))
+          + row('Mobile', escapeHtml($('#phone').val()))
+          + row('Date of birth', prettyDate($('#dob').val()))
+          + row('Gender', escapeHtml($('#gender').val()))
+          + row('City & state', $.trim($('#address').val()) ? escapeHtml($('#address').val()) : '—')
+          + row('Emergency contact', escapeHtml($('#emergency').val()))
+        + '</section>'
+        + '<section class="receipt-block"><h4>Trip details</h4>'
+          + row('Package', escapeHtml(pkg.name))
+          + row('Destination', escapeHtml(meta[1] || '—'))
+          + row('Duration', escapeHtml(meta[0] || '—'))
+          + row('Departure', prettyDate($('#departure').val()))
+          + row('Travellers', String(travelers))
+          + row('Accommodation', escapeHtml(room.label))
+          + row('Meal preference', escapeHtml($('#meals option:selected').text()))
+        + '</section>'
+        + '<section class="receipt-cost"><h4>Payment summary</h4>'
+          + row('Package rate (' + money(pkg.price) + ' × ' + travelers + ')', money(base))
+          + row('Room upgrade', roomCost > 0 ? money(roomCost) : 'Included')
+          + row('Subtotal', money(subtotal))
+          + row('Taxes & fees (5%)', money(tax))
+          + '<div class="receipt-total"><span>Amount payable at boarding</span><strong>' + money(total) + '</strong></div>'
+        + '</section>'
+        + (notes ? '<div class="receipt-note"><strong>Special requests:</strong> ' + escapeHtml(notes) + '</div>' : '')
+        + '<section class="receipt-next"><h4>What happens next?</h4><ol>'
+          + '<li>Our travel desk will call you within 24 hours to confirm your itinerary.</li>'
+          + '<li>Complete the payment at the boarding point or online using your booking ID.</li>'
+          + '<li>Carry a valid photo ID and arrive 45 minutes before departure.</li>'
+        + '</ol></section>'
+      + '</div></div>'
+      + '<div class="receipt-footer"><span>Wanderly Travels · support@wanderly.example · +91 1800 123 4567</span>'
+      + '<span>Cancellation: free up to 15 days before departure.</span></div>'
+      + '</article>';
+  }
+
   $(function () {
     var $form = $('#registrationForm');
     var $submit = $('#submitBtn');
+
+    function showReceipt(receipt, message) {
+      $form.prop('hidden', true);
+      $('.summary').prop('hidden', true);
+      $('#receipt-output').html(receipt);
+      $('#success-panel').prop('hidden', false);
+      showToast(message);
+      $('html, body').animate({ scrollTop: $('#registration').offset().top - 90 }, 400);
+    }
 
     // Sensible date limits
     $('#dob').attr('max', todayISO());
@@ -171,6 +257,11 @@
       e.preventDefault();
       if (!validate()) return;
 
+      if ($form.attr('data-mode') === 'demo') {
+        showReceipt(buildDemoReceipt(), 'Demo registration confirmed! Your receipt is ready.');
+        return;
+      }
+
       $submit.prop('disabled', true).addClass('is-loading').find('.btn-label').text('Confirming…');
 
       $.ajax({
@@ -181,14 +272,7 @@
         timeout: 20000
       }).done(function (response) {
         if (response && response.success) {
-          $form.prop('hidden', true);
-          $('.summary').prop('hidden', true);
-          $('#receipt-output').html(response.receipt);
-          $('#success-panel').prop('hidden', false);
-          showToast('Registration confirmed! Your receipt is ready.');
-          $('html, body').animate({
-            scrollTop: $('#registration').offset().top - 90
-          }, 400);
+          showReceipt(response.receipt, 'Registration confirmed! Your receipt is ready.');
         } else {
           var errs = (response && response.errors) || {};
           $.each(errs, function (field, message) {
