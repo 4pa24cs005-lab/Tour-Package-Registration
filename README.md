@@ -10,6 +10,10 @@ The traveller fills in a registration form, picks a tour package, and on **Confi
 
 `demo.html` is a static preview that generates the confirmation receipt in the browser so it can be hosted on GitHub Pages. GitHub Pages does not execute PHP, so registrations are not saved there. For real server-side processing use `index.html` with PHP (below).
 
+## Vercel
+
+`vercel.json` routes `/process.php` to `api/process.php`, which runs the same PHP application through the community `vercel-php` runtime. Note that Vercel's serverless filesystem is read-only, so `data/registrations.json` is not persisted there; use the local PHP server if you need saved registrations.
+
 ## Features
 
 - Four tour packages with live price calculation and a sticky booking summary

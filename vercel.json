@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/process.php": {
+      "runtime": "vercel-php@0.9.0"
+    }
+  },
+  "routes": [
+    { "src": "/process\\.php", "dest": "/api/process.php" },
+    { "handle": "filesystem" }
+  ]
+}
