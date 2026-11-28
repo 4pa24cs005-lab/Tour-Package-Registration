@@ -1,0 +1,7 @@
+# Generated at runtime on the first successful registration
+data/registrations.json
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp

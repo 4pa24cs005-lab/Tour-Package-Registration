@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for your dream tour package with Wanderly Travels.">
+  <title>Tour Package Registration | Wanderly Travels</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d5c68'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='Arial'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header no-print">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Wanderly Travels home">
+        <span class="brand-mark" aria-hidden="true">✈</span>
+        <span class="brand-text">Wanderly <span>Travels</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#packages">Packages</a>
+        <a href="#registration">Register</a>
+        <a class="nav-cta" href="#registration">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero no-print">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Curated journeys · 2026 season</span>
+          <h1>Your next adventure<br><em>starts here.</em></h1>
+          <p>Pick a package, tell us about your trip, and get an instant confirmation receipt — beautifully formatted and ready to print.</p>
+          <div class="hero-stats">
+            <div><strong>25+</strong><span>Destinations</span></div>
+            <div><strong>12k+</strong><span>Happy travellers</span></div>
+            <div><strong>4.9★</strong><span>Average rating</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-circle"></div>
+          <div class="art-card art-card-one"><span>🏔️</span><small>Himalayas</small></div>
+          <div class="art-card art-card-two"><span>🌴</span><small>Beach escapes</small></div>
+          <div class="art-card art-card-three"><span>🏛️</span><small>Heritage trails</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="registration wrap" id="registration">
+      <div class="section-heading no-print">
+        <span class="eyebrow">Step 01 — Registration</span>
+        <h2>Plan your getaway</h2>
+        <p>Fields marked <span class="req">*</span> are required. Your details are handled securely.</p>
+      </div>
+
+      <div class="layout">
+        <div class="form-shell">
+          <form id="registrationForm" action="process.php" method="post" novalidate>
+            <input type="hidden" name="ajax" value="1">
+
+            <!-- Personal details -->
+            <fieldset class="form-section">
+              <legend><span class="step-no">1</span> Traveller details</legend>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fullname">Full name <span class="req">*</span></label>
+                  <input type="text" id="fullname" name="fullname" placeholder="e.g. Aarav Sharma" autocomplete="name" data-error="fullnameError">
+                  <small class="error" id="fullnameError"></small>
+                </div>
+                <div class="field">
+                  <label for="email">Email address <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" data-error="emailError">
+                  <small class="error" id="emailError"></small>
+                </div>
+                <div class="field">
+                  <label for="phone">Mobile number <span class="req">*</span></label>
+                  <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" data-error="phoneError">
+                  <small class="error" id="phoneError"></small>
+                </div>
+                <div class="field">
+                  <label for="dob">Date of birth <span class="req">*</span></label>
+                  <input type="date" id="dob" name="dob" data-error="dobError">
+                  <small class="error" id="dobError"></small>
+                </div>
+                <div class="field">
+                  <label for="gender">Gender</label>
+                  <select id="gender" name="gender">
+                    <option value="Prefer not to say">Prefer not to say</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="address">City &amp; state</label>
+                  <input type="text" id="address" name="address" placeholder="e.g. Pune, Maharashtra" autocomplete="address-level2">
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Packages -->
+            <fieldset class="form-section" id="packages">
+              <legend><span class="step-no">2</span> Choose your package <span class="req">*</span></legend>
+              <div class="package-grid" role="radiogroup" aria-label="Tour package">
+                <label class="package-card">
+                  <input type="radio" name="package" value="himalaya" data-price="14999" data-name="Himalayan Escape" data-meta="6 days · Shimla &amp; Manali">
+                  <span class="package-icon" aria-hidden="true">🏔️</span>
+                  <span class="package-name">Himalayan Escape</span>
+                  <span class="package-meta">6 days · Shimla &amp; Manali</span>
+                  <span class="package-price">₹14,999 <small>/ person</small></span>
+                  <span class="package-check" aria-hidden="true">✓</span>
+                </label>
+                <label class="package-card">
+                  <input type="radio" name="package" value="beach" data-price="11999" data-name="Coastal Bliss" data-meta="4 days · Goa &amp; Gokarna">
+                  <span class="package-icon" aria-hidden="true">🌴</span>
+                  <span class="package-name">Coastal Bliss</span>
+                  <span class="package-meta">4 days · Goa &amp; Gokarna</span>
+                  <span class="package-price">₹11,999 <small>/ person</small></span>
+                  <span class="package-check" aria-hidden="true">✓</span>
+                </label>
+                <label class="package-card">
+                  <input type="radio" name="package" value="heritage" data-price="13499" data-name="Heritage Trail" data-meta="5 days · Jaipur &amp; Udaipur">
+                  <span class="package-icon" aria-hidden="true">🏛️</span>
+                  <span class="package-name">Heritage Trail</span>
+                  <span class="package-meta">5 days · Jaipur &amp; Udaipur</span>
+                  <span class="package-price">₹13,499 <small>/ person</small></span>
+                  <span class="package-check" aria-hidden="true">✓</span>
+                </label>
+                <label class="package-card">
+                  <input type="radio" name="package" value="safari" data-price="18999" data-name="Wildlife Safari" data-meta="7 days · Ranthambore &amp; Jim Corbett">
+                  <span class="package-icon" aria-hidden="true">🦁</span>
+                  <span class="package-name">Wildlife Safari</span>
+                  <span class="package-meta">7 days · Ranthambore &amp; Jim Corbett</span>
+                  <span class="package-price">₹18,999 <small>/ person</small></span>
+                  <span class="package-check" aria-hidden="true">✓</span>
+                </label>
+              </div>
+              <small class="error" id="packageError"></small>
+            </fieldset>
+
+            <!-- Travel details -->
+            <fieldset class="form-section">
+              <legend><span class="step-no">3</span> Travel preferences</legend>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="departure">Preferred departure <span class="req">*</span></label>
+                  <input type="date" id="departure" name="departure" data-error="departureError">
+                  <small class="error" id="departureError"></small>
+                </div>
+                <div class="field">
+                  <label for="travelers">Number of travellers <span class="req">*</span></label>
+                  <input type="number" id="travelers" name="travelers" value="2" min="1" max="10" data-error="travelersError">
+                  <small class="error" id="travelersError"></small>
+                </div>
+                <div class="field">
+                  <label for="room">Accommodation</label>
+                  <select id="room" name="room">
+                    <option value="shared">Twin sharing (included)</option>
+                    <option value="private">Private room (+₹2,500 / person)</option>
+                    <option value="suite">Suite upgrade (+₹5,000 / person)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="meals">Meal preference</label>
+                  <select id="meals" name="meals">
+                    <option value="standard">Standard (veg &amp; non-veg)</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="jain">Jain</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="notes">Special requests <span class="optional">(optional)</span></label>
+                  <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Accessibility needs, celebration, seat preference…"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="emergency">Emergency contact <span class="req">*</span></label>
+                  <input type="text" id="emergency" name="emergency" placeholder="Name and phone number" data-error="emergencyError">
+                  <small class="error" id="emergencyError"></small>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Agreement -->
+            <div class="agree-box">
+              <label class="checkbox-line">
+                <input type="checkbox" name="terms" value="1" id="terms" data-error="termsError">
+                <span>I confirm the details above and agree to the <strong>terms of booking</strong> and cancellation policy. <span class="req">*</span></span>
+              </label>
+              <small class="error" id="termsError"></small>
+            </div>
+
+            <div class="form-actions no-print">
+              <button type="reset" class="btn btn-ghost" id="resetBtn">Clear form</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                <span class="btn-label">Confirm Registration</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Success receipt -->
+          <section id="success-panel" class="success-panel" hidden aria-live="polite">
+            <div id="receipt-output"></div>
+            <div class="receipt-actions no-print">
+              <button type="button" class="btn btn-primary" id="printBtn">🖨️ Print / Save as PDF</button>
+              <button type="button" class="btn btn-ghost" id="newBtn">Register another traveller</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Live summary -->
+        <aside class="summary no-print" aria-label="Booking summary">
+          <div class="summary-card">
+            <span class="eyebrow">Your booking</span>
+            <h3>Trip summary</h3>
+            <div class="summary-package">
+              <span class="summary-emoji" id="sumEmoji">🧳</span>
+              <div>
+                <strong id="sumPackage">No package selected</strong>
+                <small id="sumMeta">Choose a package to begin</small>
+              </div>
+            </div>
+            <dl class="summary-lines">
+              <div><dt>Travellers</dt><dd id="sumTravelers">2</dd></div>
+              <div><dt>Accommodation</dt><dd id="sumRoom">Twin sharing</dd></div>
+              <div><dt>Departure</dt><dd id="sumDate">—</dd></div>
+            </dl>
+            <div class="summary-total">
+              <span>Estimated total</span>
+              <strong id="sumTotal">₹0</strong>
+              <small>Includes 5% taxes &amp; fees</small>
+            </div>
+            <ul class="summary-perks">
+              <li>✓ Guided sightseeing</li>
+              <li>✓ Comfortable transport</li>
+              <li>✓ 24/7 trip support</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="wrap footer-inner">
+      <span>© 2026 Wanderly Travels</span>
+      <span>Made for memorable journeys ✈</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
