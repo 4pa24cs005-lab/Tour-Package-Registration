@@ -20,6 +20,12 @@
     suite:   { label: 'Suite upgrade', extra: 5000 }
   };
 
+  var FIELD_LABELS = {
+    fullname: 'Full name', email: 'Email address', phone: 'Mobile number',
+    dob: 'Date of birth', package: 'Tour package', departure: 'Departure date',
+    travelers: 'Number of travellers', emergency: 'Emergency contact', terms: 'Terms'
+  };
+
   var TAX_RATE = 0.05;
   var inr = new Intl.NumberFormat('en-IN');
 
@@ -82,11 +88,13 @@
   function validate() {
     clearErrors();
     var errors = [];
+    var labels = [];
 
     function check(id, errorId, condition, message) {
       if (!condition) {
         setError(document.getElementById(id), errorId, message);
         errors.push(document.getElementById(id));
+        labels.push(FIELD_LABELS[id] || id);
       }
     }
 
@@ -120,6 +128,7 @@
       $('#packageError').text('Please choose a tour package.');
       $('.package-grid').addClass('invalid');
       errors.push($('input[name="package"]').first()[0]);
+      labels.push(FIELD_LABELS.package);
     }
 
     if (!departure) {
@@ -134,8 +143,15 @@
     check('terms', 'termsError', $('#terms').is(':checked'), 'Please accept the terms to continue.');
 
     if (errors.length) {
-      $(errors[0]).trigger('focus');
-      showToast('Please fix the highlighted fields.', true);
+      var $first = $(errors[0]);
+      var $target = $first.is(':visible') ? $first : $first.closest('.package-card');
+      if ($target.length) {
+        $target.trigger('focus');
+        $('html, body').animate({ scrollTop: Math.max(0, $target.offset().top - 140) }, 300);
+      }
+      var summary = labels.slice(0, 4).join(', ');
+      if (labels.length > 4) summary += ' and ' + (labels.length - 4) + ' more';
+      showToast('Please fix: ' + summary + '.', true);
       return false;
     }
     return true;
@@ -282,7 +298,10 @@
               $form.find('[name="' + field + '"]').first().addClass('invalid');
             }
           });
-          showToast((response && response.message) || 'Please check the highlighted fields.', true);
+          var badFields = Object.keys(errs).map(function (key) { return FIELD_LABELS[key] || key; });
+          showToast(badFields.length
+            ? 'Please check: ' + badFields.join(', ') + '.'
+            : ((response && response.message) || 'Please check the highlighted fields.'), true);
         }
       }).fail(function (xhr, status) {
         var message = status === 'timeout'
